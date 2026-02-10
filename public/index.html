@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Click Serviços</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔧</text></svg>">
+</head>
+<body>
+    <!-- Loading inicial -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <span class="material-icons loading">handyman</span>
+            <p>Carregando Click Serviços...</p>
+        </div>
+    </div>
+
+    <!-- App Container -->
+    <div id="app" class="app-container hidden">
+        <!-- Header -->
+        <div class="nav-header">
+            <a href="#" class="nav-logo" onclick="App.goTo('home')">
+                <span class="material-icons">handyman</span>
+                Click Serviços
+            </a>
+            <div class="nav-links">
+                <div class="profile-dropdown" id="profile-dropdown" style="display: none;">
+                    <button class="icon-button" id="profile-button">
+                        <span class="material-icons">account_circle</span>
+                    </button>
+                    <div class="dropdown-menu" id="profile-menu">
+                        <div class="dropdown-item" id="view-profile-option">
+                            <span class="material-icons">person</span>
+                            <span>Ver Perfil</span>
+                        </div>
+                        <div class="dropdown-item" id="view-ratings-option">
+                            <span class="material-icons">star</span>
+                            <span>Ver Avaliações</span>
+                        </div>
+                        <div class="dropdown-item" id="logout-option">
+                            <span class="material-icons">logout</span>
+                            <span>Sair</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Páginas (só uma visível por vez) -->
+        <div id="pages">
+            <!-- Home -->
+            <div id="home-page" class="page active">
+                <div class="container">
+                    <!-- Search Bar -->
+                    <div class="search-bar">
+                        <input type="text" id="search-input" class="search-input" placeholder="Buscar serviços...">
+                        <span class="material-icons search-icon">search</span>
+                    </div>
+                    
+                    <!-- Filter Buttons -->
+                    <div class="filter-buttons">
+                        <button class="filter-button" id="sort-button">
+                            <span class="material-icons">sort</span>
+                            Ordenar
+                        </button>
+                        <button class="filter-button" id="filter-button">
+                            <span class="material-icons">filter_list</span>
+                            Filtrar
+                        </button>
+                    </div>
+                    
+                    <!-- Services List -->
+                    <div class="services-list" id="services-list">
+                        <div class="loading-state">
+                            <span class="material-icons loading">refresh</span>
+                            <p>Carregando serviços...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Login -->
+            <div id="login-page" class="page">
+                <div class="auth-container">
+                    <div class="auth-card">
+                        <div class="auth-logo">
+                            <h1 class="auth-title">Click Serviços</h1>
+                            <p class="auth-subtitle">Entre na sua conta para continuar</p>
+                        </div>
+
+                        <form id="login-form">
+                            <div class="form-group">
+                                <label for="email" class="form-label">E-mail</label>
+                                <input type="email" id="login-email" class="form-input" placeholder="seu@email.com" required>
+                                <div id="email-error" class="error-message"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="password" class="form-label">Senha</label>
+                                <div class="password-input">
+                                    <input type="password" id="login-password" class="form-input" placeholder="Digite sua senha" required>
+                                    <button type="button" class="toggle-password" id="toggle-password">
+                                        <span class="material-icons" id="toggle-icon">visibility_off</span>
+                                    </button>
+                                </div>
+                                <div id="password-error" class="error-message"></div>
+                            </div>
+
+                            <div class="forgot-password">
+                                <a href="#" id="forgot-password">Esqueceu sua senha?</a>
+                            </div>
+
+                            <button type="submit" class="auth-button" id="login-submit">
+                                <span id="login-text">Entrar</span>
+                                <span id="login-loading" class="hidden">
+                                    <span class="material-icons loading">refresh</span> Entrando...
+                                </span>
+                            </button>
+
+                            <div class="divider">
+                                <span>Não tem uma conta?</span>
+                            </div>
+
+                            <button type="button" class="auth-button secondary" onclick="App.goTo('register')">
+                                Criar Conta
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Register -->
+            <div id="register-page" class="page">
+                <div class="auth-container">
+                    <div class="auth-card">
+                        <div class="auth-logo">
+                            <h1 class="auth-title">Criar Conta</h1>
+                            <p class="auth-subtitle">Junte-se ao Click Serviços</p>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div class="progress-step">
+                                <div class="step-circle active" id="step-1">1</div>
+                                <div class="step-label">Informações</div>
+                            </div>
+                            <div class="progress-step">
+                                <div class="step-circle" id="step-2">2</div>
+                                <div class="step-label">Tipo</div>
+                            </div>
+                            <div class="progress-step">
+                                <div class="step-circle" id="step-3">3</div>
+                                <div class="step-label">Confirmação</div>
+                            </div>
+                        </div>
+
+                        <form id="register-form">
+                            <!-- Passo 1 -->
+                            <div class="step-content active" id="step1-content">
+                                <div class="form-group">
+                                    <label for="name" class="form-label">Nome Completo *</label>
+                                    <input type="text" id="register-name" class="form-input" placeholder="Seu nome completo" required>
+                                    <div id="name-error" class="error-message"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="email" class="form-label">E-mail *</label>
+                                    <input type="email" id="register-email" class="form-input" placeholder="seu@email.com" required>
+                                    <div id="register-email-error" class="error-message"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="phone" class="form-label">Telefone *</label>
+                                    <input type="tel" id="register-phone" class="form-input" placeholder="(11) 99999-9999" required>
+                                    <div id="phone-error" class="error-message"></div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="password" class="form-label">Senha *</label>
+                                        <div class="password-input">
+                                            <input type="password" id="register-password" class="form-input" placeholder="Digite sua senha" required>
+                                            <button type="button" class="toggle-password" id="toggle-password1">
+                                                <span class="material-icons" id="toggle-icon1">visibility_off</span>
+                                            </button>
+                                        </div>
+                                        <div id="register-password-error" class="error-message"></div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="confirm-password" class="form-label">Confirmar Senha *</label>
+                                        <div class="password-input">
+                                            <input type="password" id="confirm-password" class="form-input" placeholder="Confirme sua senha" required>
+                                            <button type="button" class="toggle-password" id="toggle-password2">
+                                                <span class="material-icons" id="toggle-icon2">visibility_off</span>
+                                            </button>
+                                        </div>
+                                        <div id="confirm-password-error" class="error-message"></div>
+                                    </div>
+                                </div>
+
+                                <div class="buttons-container">
+                                    <button type="button" class="back-button" onclick="App.goTo('login')">Voltar</button>
+                                    <button type="button" class="next-button" id="next-to-step2">Próximo</button>
+                                </div>
+                            </div>
+
+                            <!-- Passo 2 -->
+                            <div class="step-content" id="step2-content">
+                                <div class="form-group">
+                                    <label for="location" class="form-label">Cidade *</label>
+                                    <input type="text" id="register-location" class="form-input" placeholder="Sua cidade" required>
+                                    <div id="location-error" class="error-message"></div>
+                                </div>
+
+                                <div class="user-type">
+                                    <div class="user-type-option" data-type="client">
+                                        <span class="material-icons user-type-icon">person</span>
+                                        <div style="font-weight: 500;">Cliente</div>
+                                        <div style="font-size: 12px; color: var(--text-light); margin-top: 4px;">
+                                            Contratar serviços
+                                        </div>
+                                    </div>
+                                    <div class="user-type-option" data-type="provider">
+                                        <span class="material-icons user-type-icon">business_center</span>
+                                        <div style="font-weight: 500;">Prestador</div>
+                                        <div style="font-size: 12px; color: var(--text-light); margin-top: 4px;">
+                                            Oferecer serviços
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="terms" required>
+                                    <label for="terms">
+                                        Concordo com os <a href="#" id="terms-link">Termos de Uso</a> e <a href="#" id="privacy-link">Política de Privacidade</a> *
+                                    </label>
+                                </div>
+                                <div id="terms-error" class="error-message"></div>
+
+                                <div class="buttons-container">
+                                    <button type="button" class="back-button" id="back-to-step1" onclick="App.goToStep(1)">Voltar</button>
+                                    <button type="button" class="next-button" id="next-to-step3">Próximo</button>
+                                </div>
+                            </div>
+
+                            <!-- Passo 3 -->
+                            <div class="step-content" id="step3-content">
+                                <div style="text-align: center; margin-bottom: 24px;">
+                                    <span class="material-icons" style="font-size: 64px; color: var(--primary-color); margin-bottom: 16px;">
+                                        check_circle
+                                    </span>
+                                    <h3 style="margin-bottom: 8px;">Confirmação</h3>
+                                    <p style="color: var(--text-light);">Revise suas informações</p>
+                                </div>
+
+                                <div class="info-card" style="margin-bottom: 16px;">
+                                    <div class="info-card-content">
+                                        <div class="info-row">
+                                            <span class="material-icons info-icon">person</span>
+                                            <div class="info-content">
+                                                <span class="info-title">Nome</span>
+                                                <span class="info-value" id="review-name">-</span>
+                                            </div>
+                                        </div>
+                                        <div class="info-row">
+                                            <span class="material-icons info-icon">email</span>
+                                            <div class="info-content">
+                                                <span class="info-title">E-mail</span>
+                                                <span class="info-value" id="review-email">-</span>
+                                            </div>
+                                        </div>
+                                        <div class="info-row">
+                                            <span class="material-icons info-icon">phone</span>
+                                            <div class="info-content">
+                                                <span class="info-title">Telefone</span>
+                                                <span class="info-value" id="review-phone">-</span>
+                                            </div>
+                                        </div>
+                                        <div class="info-row">
+                                            <span class="material-icons info-icon">location_on</span>
+                                            <div class="info-content">
+                                                <span class="info-title">Cidade</span>
+                                                <span class="info-value" id="review-location">-</span>
+                                            </div>
+                                        </div>
+                                        <div class="info-row">
+                                            <span class="material-icons info-icon">business_center</span>
+                                            <div class="info-content">
+                                                <span class="info-title">Tipo de Conta</span>
+                                                <span class="info-value" id="review-type">-</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="buttons-container">
+                                    <button type="button" class="back-button" id="back-to-step2" onclick="App.goToStep(2)">Voltar</button>
+                                    <button type="submit" class="auth-button" id="complete-register">
+                                        <span id="register-text">Criar Conta</span>
+                                        <span id="register-loading" class="hidden">
+                                            <span class="material-icons loading">refresh</span> Criando conta...
+                                        </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detalhes do Serviço -->
+            <div id="servico-detalhe-page" class="page">
+                <div class="container">
+                    <button class="icon-button" onclick="App.goTo('home')">
+                        <span class="material-icons">arrow_back</span>
+                    </button>
+                    
+                    <div class="service-detail-header">
+                        <div class="service-detail-avatar">
+                            <span class="material-icons">business_center</span>
+                        </div>
+                        <div class="service-detail-info">
+                            <h1 class="service-detail-title" id="service-detail-title">Título do Serviço</h1>
+                            <p class="service-detail-category" id="service-detail-category">Categoria</p>
+                            <div class="service-detail-rating" id="service-detail-rating">
+                                <span class="material-icons">star</span>
+                                <span id="service-rating-value">0.0</span>
+                                <span id="service-total-ratings">(0)</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-card-header">Descrição do Serviço</div>
+                        <div class="info-card-content">
+                            <p id="service-detail-description">Descrição do serviço...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-card-header">Prestador</div>
+                        <div class="info-card-content">
+                            <div class="provider-summary">
+                                <div class="provider-avatar">
+                                    <span class="material-icons">person</span>
+                                </div>
+                                <div class="provider-info">
+                                    <h3 id="provider-summary-name">Nome do Prestador</h3>
+                                    <p id="provider-summary-location">Localização</p>
+                                    <div class="provider-rating-summary">
+                                        <span class="material-icons">star</span>
+                                        <span id="provider-rating-summary">0.0</span>
+                                        <span id="provider-reviews-summary">(0 avaliações)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-card-header">Contato</div>
+                        <div class="info-card-content">
+                            <div class="contact-buttons">
+                                <button class="contact-button" id="service-phone-button">
+                                    <span class="material-icons">phone</span>
+                                    Ligar
+                                </button>
+                                <button class="contact-button" id="service-whatsapp-button">
+                                    <span class="material-icons">chat</span>
+                                    WhatsApp
+                                </button>
+                                <button class="contact-button" id="service-email-button">
+                                    <span class="material-icons">email</span>
+                                    Email
+                                </button>
+                                <button class="contact-button" id="view-provider-button">
+                                    <span class="material-icons">person</span>
+                                    Ver Perfil Completo
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prestador Profile -->
+            <div id="provider-page" class="page">
+                <div class="container">
+                    <button class="icon-button" onclick="App.goTo('home')">
+                        <span class="material-icons">arrow_back</span>
+                    </button>
+                    
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <span class="material-icons">person</span>
+                        </div>
+                        <h2 class="profile-name" id="provider-name">Nome do Prestador</h2>
+                        <div class="profile-category" id="provider-category">Categoria</div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-card-content">
+                            <div class="stats-container">
+                                <div class="stat-item">
+                                    <div class="stat-value" id="provider-rating">4.5</div>
+                                    <div class="stat-label">Avaliação</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="provider-distance">2.5 km</div>
+                                    <div class="stat-label">Localização</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="provider-price">Contato</div>
+                                    <div class="stat-label">Contato</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Avaliações -->
+                    <div class="info-card">
+                        <div class="info-card-header">Avaliações</div>
+                        <div class="info-card-content">
+                            <div class="stats-container">
+                                <div class="stat-item">
+                                    <div class="stat-value" id="provider-rating-avg">0.0</div>
+                                    <div class="stat-label">Média</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="total-ratings">0</div>
+                                    <div class="stat-label">Total</div>
+                                </div>
+                            </div>
+                            <div class="contact-buttons" style="margin-top: 16px;">
+                                <button class="contact-button rating-button" id="rate-button">
+                                    <span class="material-icons">star</span>
+                                    Avaliar
+                                </button>
+                                <button class="contact-button" id="view-ratings" style="background-color: var(--primary-color);">
+                                    <span class="material-icons">reviews</span>
+                                    Ver Avaliações
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-card-header">
+                            Sobre
+                            <button class="edit-button" id="edit-description-btn" title="Editar descrição">
+                                <span class="material-icons">edit</span>
+                            </button>
+                        </div>
+                        <div class="info-card-content">
+                            <p id="provider-description">Descrição do serviço...</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Botão para gerenciar serviços (só aparece para o próprio prestador) -->
+                    <div id="manage-servicos-section" style="display: none;">
+                        <button class="contact-button" onclick="App.goTo('servicos')" style="background-color: var(--primary-color); width: 100%; margin-bottom: 16px;">
+                            <span class="material-icons">business_center</span>
+                            Gerenciar Meus Serviços
+                        </button>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-card-header">Contato</div>
+                        <div class="info-card-content">
+                            <div class="contact-buttons">
+                                <button class="contact-button phone-button" id="phone-button">
+                                    <span class="material-icons">call</span>
+                                    Ligar
+                                </button>
+                                <button class="contact-button whatsapp-button" id="whatsapp-button">
+                                    <span class="material-icons">chat</span>
+                                    WhatsApp
+                                </button>
+                            </div>
+                            <button class="contact-button email-button" id="email-button">
+                                <span class="material-icons">email</span>
+                                E-mail
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gerenciar Serviços -->
+            <div id="servicos-page" class="page">
+                <div class="container">
+                    <button class="icon-button" onclick="App.goTo('provider')">
+                        <span class="material-icons">arrow_back</span>
+                    </button>
+
+                    <h1>Meus Serviços</h1>
+                    
+                    <button class="auth-button" id="add-servico-button" style="margin-bottom: 24px;">
+                        <span class="material-icons">add</span>
+                        Adicionar Serviço
+                    </button>
+
+                    <div id="servicos-list" class="servicos-list">
+                        <!-- Lista de serviços será carregada aqui -->
+                    </div>
+
+                    <!-- Modal para adicionar/editar serviço -->
+                    <div id="servico-modal" class="modal-overlay hidden">
+                        <div class="modal">
+                            <div class="modal-header">
+                                <h2 class="modal-title" id="servico-modal-title">Adicionar Serviço</h2>
+                                <button class="modal-close" onclick="Modal.hide('servico-modal')">
+                                    <span class="material-icons">close</span>
+                                </button>
+                            </div>
+                            <div class="modal-content">
+                                <form id="servico-form">
+                                    <div class="form-group">
+                                        <label class="form-label">Título *</label>
+                                        <input type="text" id="servico-titulo" class="form-input" placeholder="Ex: Instalação de ar condicionado" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Categoria *</label>
+                                        <select id="servico-categoria" class="form-select" required>
+                                            <option value="">Selecione uma categoria</option>
+                                            <option value="Elétrica">Elétrica</option>
+                                            <option value="Limpeza">Limpeza</option>
+                                            <option value="Encanamento">Encanamento</option>
+                                            <option value="Construção">Construção</option>
+                                            <option value="Aulas">Aulas</option>
+                                            <option value="Pintura">Pintura</option>
+                                            <option value="Jardim">Jardim</option>
+                                            <option value="Móveis">Móveis</option>
+                                            <option value="Tecnologia">Tecnologia</option>
+                                            <option value="Outro">Outro</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Descrição *</label>
+                                        <textarea id="servico-descricao" class="form-input" rows="4" placeholder="Descreva o serviço..." required></textarea>
+                                    </div>
+
+                                    <input type="hidden" id="servico-id">
+                                    <button type="submit" class="auth-button">Salvar</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Profile -->
+            <div id="user-profile-page" class="page">
+                <div class="container">
+                    <button class="icon-button" onclick="App.goTo('home')">
+                        <span class="material-icons">arrow_back</span>
+                    </button>
+                    
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <span class="material-icons">account_circle</span>
+                        </div>
+                        <h2 class="profile-name" id="user-name">Usuário</h2>
+                        <p id="user-email">usuario@email.com</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-card-header">Informações</div>
+                        <div class="info-card-content">
+                            <div class="info-row">
+                                <span class="material-icons info-icon">phone</span>
+                                <div class="info-content">
+                                    <span class="info-title">Telefone</span>
+                                    <span class="info-value" id="user-phone">Não informado</span>
+                                </div>
+                            </div>
+                            <div class="info-row">
+                                <span class="material-icons info-icon">email</span>
+                                <div class="info-content">
+                                    <span class="info-title">E-mail</span>
+                                    <span class="info-value" id="user-email-value">usuario@email.com</span>
+                                </div>
+                            </div>
+                            <div class="info-row">
+                                <span class="material-icons info-icon">location_on</span>
+                                <div class="info-content">
+                                    <span class="info-title">Localização</span>
+                                    <span class="info-value" id="user-location">São Paulo, SP</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-card-content">
+                            <div class="settings-item" id="edit-profile">
+                                <div class="settings-left">
+                                    <span class="material-icons">edit</span>
+                                    <span>Editar Perfil</span>
+                                </div>
+                                <span class="material-icons">chevron_right</span>
+                            </div>
+                            <div class="settings-item">
+                                <div class="settings-left">
+                                    <span class="material-icons">notifications</span>
+                                    <span>Notificações</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="settings-item">
+                                <div class="settings-left">
+                                    <span class="material-icons">security</span>
+                                    <span>Privacidade</span>
+                                </div>
+                                <span class="material-icons">chevron_right</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nova Página de Perfil Completo -->
+            <div id="perfil-page" class="page">
+                <div class="container">
+                    <button class="icon-button" onclick="App.goTo('home')">
+                        <span class="material-icons">arrow_back</span>
+                    </button>
+                    
+                    <!-- Header do Perfil -->
+                    <div class="profile-header">
+                        <div class="profile-avatar-large">
+                            <span class="material-icons">account_circle</span>
+                        </div>
+                        <h1 class="profile-full-name" id="perfil-nome">Nome do Usuário</h1>
+                        <p class="profile-email" id="perfil-email">usuario@email.com</p>
+                        <div class="profile-type-badge" id="perfil-tipo">Cliente</div>
+                    </div>
+                    
+                    <!-- Estatísticas do Perfil -->
+                    <div class="info-card">
+                        <div class="info-card-header">
+                            <span class="material-icons">bar_chart</span>
+                            Estatísticas
+                        </div>
+                        <div class="stats-container">
+                            <div class="stat-item">
+                                <div class="stat-value" id="perfil-servicos-count">0</div>
+                                <div class="stat-label">Serviços</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="perfil-avaliacoes-count">0</div>
+                                <div class="stat-label">Avaliações</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="perfil-media-avaliacao">0.0</div>
+                                <div class="stat-label">Média</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Informações Pessoais -->
+                    <div class="info-card">
+                        <div class="info-card-header">
+                            <span class="material-icons">person</span>
+                            Informações Pessoais
+                        </div>
+                        <div class="info-card-content">
+                            <div class="info-row">
+                                <span class="material-icons info-icon">phone</span>
+                                <div class="info-content">
+                                    <span class="info-title">Telefone</span>
+                                    <span class="info-value" id="perfil-telefone">Não informado</span>
+                                </div>
+                                <button class="edit-button" onclick="Perfil.editField('telefone')">
+                                    <span class="material-icons">edit</span>
+                                </button>
+                            </div>
+                            <div class="info-row">
+                                <span class="material-icons info-icon">email</span>
+                                <div class="info-content">
+                                    <span class="info-title">E-mail</span>
+                                    <span class="info-value" id="perfil-email-info">usuario@email.com</span>
+                                </div>
+                                <button class="edit-button" onclick="Perfil.editField('email')">
+                                    <span class="material-icons">edit</span>
+                                </button>
+                            </div>
+                            <div class="info-row">
+                                <span class="material-icons info-icon">location_on</span>
+                                <div class="info-content">
+                                    <span class="info-title">Localização</span>
+                                    <span class="info-value" id="perfil-localizacao">São Paulo, SP</span>
+                                </div>
+                                <button class="edit-button" onclick="Perfil.editField('localizacao')">
+                                    <span class="material-icons">edit</span>
+                                </button>
+                            </div>
+                            <div class="info-row" id="perfil-categoria-row" style="display: none;">
+                                <span class="material-icons info-icon">work</span>
+                                <div class="info-content">
+                                    <span class="info-title">Categoria</span>
+                                    <span class="info-value" id="perfil-categoria">-</span>
+                                </div>
+                                <button class="edit-button" onclick="Perfil.editField('categoria')">
+                                    <span class="material-icons">edit</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Descrição/Bio -->
+                    <div class="info-card">
+                        <div class="info-card-header">
+                            <span class="material-icons">description</span>
+                            Sobre Mim
+                            <button class="edit-button" onclick="Perfil.editDescricao()">
+                                <span class="material-icons">edit</span>
+                            </button>
+                        </div>
+                        <div class="info-card-content">
+                            <p class="profile-description" id="perfil-descricao">
+                                Adicione uma descrição sobre você e seus serviços...
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Ações do Perfil -->
+                    <div class="info-card">
+                        <div class="info-card-header">
+                            <span class="material-icons">settings</span>
+                            Configurações
+                        </div>
+                        <div class="info-card-content">
+                            <!-- Botão de Gerenciar Serviços (apenas para prestadores) -->
+                            <div id="perfil-manage-servicos-section" style="display: none; margin-bottom: 20px;">
+                                <button class="auth-button" onclick="App.goTo('servicos')" style="width: 100%;">
+                                    <span class="material-icons">business_center</span>
+                                    Gerenciar Meus Serviços
+                                </button>
+                            </div>
+                            
+                            <div class="settings-item">
+                                <div class="settings-left">
+                                    <span class="material-icons">notifications</span>
+                                    <span>Notificações</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="notifications-toggle" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="settings-item">
+                                <div class="settings-left">
+                                    <span class="material-icons">security</span>
+                                    <span>Privacidade</span>
+                                </div>
+                                <span class="material-icons">chevron_right</span>
+                            </div>
+                            <div class="settings-item">
+                                <div class="settings-left">
+                                    <span class="material-icons">help</span>
+                                    <span>Ajuda e Suporte</span>
+                                </div>
+                                <span class="material-icons">chevron_right</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Avaliar -->
+            <div id="avaliar-page" class="page">
+                <div class="container">
+                    <button class="icon-button" onclick="App.goTo('provider')">
+                        <span class="material-icons">arrow_back</span>
+                    </button>
+
+                    <div id="rating-content">
+                        <div class="loading-state">
+                            <h1>Avaliar Serviço</h1>
+                            <div class="loading-content">
+                                <span class="material-icons loading">refresh</span>
+                                <p>Carregando informações do prestador...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ver Avaliações -->
+            <div id="avaliacoes-page" class="page">
+                <div class="container">
+                    <button class="icon-button" onclick="App.goTo('provider')">
+                        <span class="material-icons">arrow_back</span>
+                    </button>
+
+                    <h1 id="page-title">Avaliações</h1>
+                    
+                    <div id="rating-stats">
+                        <!-- Estatísticas serão carregadas aqui -->
+                    </div>
+                    
+                    <div id="avaliacoes-list" class="avaliacoes-list">
+                        <!-- Lista de avaliações será carregada aqui -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Click Serviços</h3>
+                    <p>Conectando você aos melhores prestadores de serviço da região.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="App.goTo('home')">Início</a></li>
+                        <li><a href="#" onclick="App.goTo('login')">Login</a></li>
+                        <li><a href="#" onclick="App.goTo('register')">Cadastro</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:suporte@clickservicos.com">suporte@clickservicos.com</a></li>
+                        <li><a href="tel:+5511999999999">(11) 99999-9999</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Click Serviços. Todos os direitos reservados.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modais -->
+    <div id="sort-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Ordenar por</h2>
+                <button class="modal-close" onclick="Modal.hide('sort-modal')">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <div class="modal-content">
+                <div class="modal-option" onclick="App.sortServices('rating'); Modal.hide('sort-modal')">
+                    <span class="material-icons">star</span>
+                    <span>Melhor Avaliação</span>
+                </div>
+                <div class="modal-option" onclick="App.sortServices('distance'); Modal.hide('sort-modal')">
+                    <span class="material-icons">location_on</span>
+                    <span>Mais Próximo</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Description Modal -->
+    <div id="edit-description-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Editar Descrição</h2>
+                <button class="modal-close" onclick="Modal.hide('edit-description-modal')">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <div class="modal-content">
+                <div class="form-group">
+                    <label class="form-label" for="edit-description-text">Descrição do seu serviço:</label>
+                    <textarea 
+                        id="edit-description-text" 
+                        class="form-input" 
+                        rows="6" 
+                        maxlength="500"
+                        placeholder="Descreva seus serviços, experiência, especialidades e o que diferencia você dos concorrentes...">
+                    </textarea>
+                    <div class="char-count">
+                        <span id="char-count">0</span>/500 caracteres
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" onclick="Modal.hide('edit-description-modal')">Cancelar</button>
+                    <button class="btn btn-primary" id="save-description-btn">Salvar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modais de termos, etc. (similar ao original) -->
+    <script src="/assets/js/api.js"></script>
+    <script src="/assets/js/navigation.js"></script>
+    <script src="/assets/js/main.js"></script>
+
+    <script>
+        // Inicializar quando DOM estiver pronto
+        document.addEventListener('DOMContentLoaded', () => {
+            App.init();
+        });
+    </script>
+</body>
+</html>
